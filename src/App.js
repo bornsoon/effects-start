@@ -13,6 +13,10 @@ function App() {
   const [availablePlaces, setAvailablePlaces] = useState([]);
   const [pickedPlaces, setPickedPlaces] = useState([]);
 
+  /*
+  ** useEffect => 모든 Side Effect에 쓰는게 아님!
+               => 무한 루프 방지 or 컴포넌트 렌더 후, 최소 한 번 실행되어야 하는 로직
+  */
   useEffect(() => {
     // 브라우저에서 제공하는 함수(콜백함수를 파라미터로 받음)
     navigator.geolocation.getCurrentPosition((position) => {
@@ -43,6 +47,13 @@ function App() {
       const place = AVAILABLE_PLACES.find((place) => place.id === id);
       return [place, ...prevPickedPlaces];
     });
+
+    // 선택한 장소 유지하도록 로컬에 저장하는 로직 (Side Effect이지만 useEffect 불필요)
+    const storedIds = JSON.parse(localStorage.getItem("selectedPlaces")) || [];
+    if (storedIds.indexOf(id) === -1) {
+      // localStroge에는 '문자열'밖에 저장하지 못함 -> 배열 등은 JSON 형식으로 저장
+      localStorage.setItem("seletedPlaces", JSON.stringify([id, ...storedIds]));
+    }
   }
 
   function handleRemovePlace() {
