@@ -7,16 +7,32 @@ import DeleteConfirmation from "./components/DeleteConfirmation";
 import logoImg from "./assets/logo.png";
 import { sortPlacesByDistance } from "./loc.js";
 
+// 앱 전체가 시작하기 전, 한 번의 실행만으로 충분
+const storedIds = JSON.parse(localStorage.getItem("selectedPlaces")) || [];
+const storedPlaces = storedIds.map((id) =>
+  AVAILABLE_PLACES.find((place) => place.id === id)
+);
+
 function App() {
-  const modal = useRef();
+  // const modal = useRef();
+  // switch from managing the modal in an imperative way to managing it in a declarative way
+  const [modalIsOpen, setModalIsOpen] = useState(false);
   const selectedPlace = useRef();
   const [availablePlaces, setAvailablePlaces] = useState([]);
-  const [pickedPlaces, setPickedPlaces] = useState([]);
+  const [pickedPlaces, setPickedPlaces] = useState(storedPlaces);
 
   /*
   ** useEffect => 모든 Side Effect에 쓰는게 아님!
                => 무한 루프 방지 or 컴포넌트 렌더 후, 최소 한 번 실행되어야 하는 로직
+  
+  => 불필요한 로직 예시
+  useEffect(() => {
+ 
+
+    setPickedPlaces(storedPlaces);
+  }, [stored]);
   */
+
   useEffect(() => {
     // 브라우저에서 제공하는 함수(콜백함수를 파라미터로 받음)
     navigator.geolocation.getCurrentPosition((position) => {
@@ -31,12 +47,14 @@ function App() {
   }, []); //no dependency 설정으로 App 컴포넌트 실행 후 한 번만 실행됨
 
   function handleStartRemovePlace(id) {
-    modal.current.open();
+    // modal.current.open();
+    setModalIsOpen(true);
     selectedPlace.current = id;
   }
 
   function handleStopRemovePlace() {
-    modal.current.close();
+    // modal.current.close();
+    setModalIsOpen(false);
   }
 
   function handleSelectPlace(id) {
@@ -52,7 +70,10 @@ function App() {
     const storedIds = JSON.parse(localStorage.getItem("selectedPlaces")) || [];
     if (storedIds.indexOf(id) === -1) {
       // localStroge에는 '문자열'밖에 저장하지 못함 -> 배열 등은 JSON 형식으로 저장
-      localStorage.setItem("seletedPlaces", JSON.stringify([id, ...storedIds]));
+      localStorage.setItem(
+        "selectedPlaces",
+        JSON.stringify([id, ...storedIds])
+      );
     }
   }
 
@@ -60,12 +81,20 @@ function App() {
     setPickedPlaces((prevPickedPlaces) =>
       prevPickedPlaces.filter((place) => place.id !== selectedPlace.current)
     );
-    modal.current.close();
+    // modal.current.close();
+    setModalIsOpen(false);
+
+    const storedIds = JSON.parse(localStorage.getItem("selectedPlaces")) || [];
+    localStorage.setItem(
+      "selectedPlaces",
+      JSON.stringify(storedIds.filter((id) => id !== selectedPlace.current))
+    );
   }
 
   return (
     <>
-      <Modal ref={modal}>
+      {/* <Modal ref={modal}> */}
+      <Modal open={modalIsOpen}>
         <DeleteConfirmation
           onCancel={handleStopRemovePlace}
           onConfirm={handleRemovePlace}
