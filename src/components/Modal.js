@@ -2,7 +2,7 @@ import { forwardRef, useImperativeHandle, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 
 // const Modal = forwardRef(function Modal({ children }, ref) {
-function Modal({ open, children }) {
+function Modal({ open, children, onClose }) {
   const dialog = useRef();
 
   useEffect(() => {
@@ -10,7 +10,7 @@ function Modal({ open, children }) {
     if (open) {
       dialog.current.showModal();
     } else {
-      dialog.current.close();
+      dialog.current.close(); // onClose(dialog 내장) 추가해야 ESC로 닫혔을 경우 open이 false로 바뀜
     } // effect dependencies: state values or props that cause the component function to execute
     //                      + functions or context values that depend on or use state or props
   }, [open]); // not ref, objects built in the browser
@@ -29,7 +29,7 @@ function Modal({ open, children }) {
   */
 
   return createPortal(
-    <dialog className="modal" ref={dialog}>
+    <dialog className="modal" ref={dialog} onClose={onClose}>
       {children}
     </dialog>,
     document.getElementById("modal")
