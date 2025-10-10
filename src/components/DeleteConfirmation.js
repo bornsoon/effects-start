@@ -1,11 +1,15 @@
 import { useEffect } from "react";
 
+import ProgressBar from "./ProgressBar.js";
+
+const TIMER = 3000;
+
 export default function DeleteConfirmation({ onConfirm, onCancel }) {
   useEffect(() => {
     console.log("TIMER SET");
     const timer = setTimeout(() => {
       onConfirm();
-    }, 3000); // => 클린업 함수로 실행 취소(타이머 중지) 가능!
+    }, TIMER); // => 클린업 함수로 실행 취소(타이머 중지) 가능!
 
     return () => {
       // before unmount, re-render, or effect re-run
@@ -27,6 +31,7 @@ export default function DeleteConfirmation({ onConfirm, onCancel }) {
           Yes
         </button>
       </div>
+      <ProgressBar timer={TIMER} />
     </div>
   );
 }

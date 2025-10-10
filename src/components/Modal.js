@@ -2,7 +2,7 @@ import { forwardRef, useImperativeHandle, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 
 // const Modal = forwardRef(function Modal({ children }, ref) {
-function Modal({ open, children, onClose }) {
+function Modal({ open, children }) {
   const dialog = useRef();
 
   useEffect(() => {
