@@ -13,6 +13,7 @@ export default function DeleteConfirmation({ onConfirm, onCancel }) {
       clearTimeout(timer);
     };
   }, [onConfirm]); // Js에서는 함수도 객체 => 컴포넌트 재실행되면 새로운 객체 생성됨
+  //                                      => useCallback Hook 사용해서 방지 가능
 
   return (
     <div id="delete-confirmation">

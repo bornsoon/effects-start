@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 
 import Places from "./components/Places";
 import { AVAILABLE_PLACES } from "./data";
@@ -77,7 +77,8 @@ function App() {
     }
   }
 
-  function handleRemovePlace() {
+  // 인자로 주어진 함수(객체) 재생성 방지 (rerender해도 재사용) (dependencies 영향 X)
+  const handleRemovePlace = useCallback(function handleRemovePlace() {
     setPickedPlaces((prevPickedPlaces) =>
       prevPickedPlaces.filter((place) => place.id !== selectedPlace.current)
     );
@@ -89,7 +90,9 @@ function App() {
       "selectedPlaces",
       JSON.stringify(storedIds.filter((id) => id !== selectedPlace.current))
     );
-  }
+  }, []);
+  // 의존성 배열: Just as with useEffect, any other values that in the end depend on state value
+  //              (e.g., context values, other functions).
 
   return (
     <>

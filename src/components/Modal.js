@@ -29,8 +29,8 @@ function Modal({ open, children, onClose }) {
   */
 
   return createPortal(
-    <dialog className="modal" ref={dialog} onClose={onClose}>
-      {children}
+    <dialog className="modal" ref={dialog}>
+      {open ? children : null} {/*open 조건문 없으면 무한 루프 발생!*/}
     </dialog>,
     document.getElementById("modal")
   );
