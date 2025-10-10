@@ -1,4 +1,19 @@
+import { useEffect } from "react";
+
 export default function DeleteConfirmation({ onConfirm, onCancel }) {
+  useEffect(() => {
+    console.log("TIMER SET");
+    const timer = setTimeout(() => {
+      onConfirm();
+    }, 3000); // => 클린업 함수로 실행 취소(타이머 중지) 가능!
+
+    return () => {
+      // before unmount, re-render, or effect re-run
+      console.log("Cleaning up timer");
+      clearTimeout(timer);
+    };
+  }, [onConfirm]); // Js에서는 함수도 객체 => 컴포넌트 재실행되면 새로운 객체 생성됨
+
   return (
     <div id="delete-confirmation">
       <h2>Are you sure?</h2>
